@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Timberwolves Home Game Logger</title>
+    <style>
+        /* CSS for the calendar look */
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; margin-top: 30px; background-color: #f4f4f9; color: #333; }
+        h1 { color: #0047AB; margin-bottom: 5px; } 
+        h2 { color: #0047AB; width: 600px; text-align: left; padding-left: 10px; border-bottom: 2px solid #ccc; margin-top: 25px; margin-bottom: 15px; }
+        .month-container { width: 600px; padding: 10px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .day { 
+            background-color: #e6e6fa; /* Light purple */ 
+            border: 1px solid #ccc; 
+            padding: 10px; 
+            text-align: center; 
+            border-radius: 4px; 
+            transition: background-color 0.2s; 
+            height: 100px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            cursor: pointer; /* Ensure unlogged tiles show a pointer */
+        }
+        .day:hover { background-color: #c0c0e8; }
+        
+        .team-logo {
+            width: 45px; 
+            height: 45px;
+            margin: 0 auto 5px auto; 
+        }
+
+        .date-label { font-size: 1.0em; font-weight: bold; color: #0047AB; order: 3; } 
+        .team-label { font-size: 0.9em; color: #333; order: 2; margin-top: -5px; } 
+        
+        .instructions { 
+            margin-top: 20px; 
+            padding: 10px; 
+            background-color: #e0f7fa; 
+            border: 1px solid #b2ebf2; 
+            color: #006064; 
+            border-radius: 4px; 
+            width: 600px; 
+            text-align: center; 
+        }
+        .spacer { height: 10px; }
+        
+        /* MANUAL BUTTON STYLE */
+        #manualEntryButton {
+            background-color: #FFC0CB; /* Pink */
+            color: #333;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            transition: background-color 0.2s;
+        }
+        #manualEntryButton:hover {
+            background-color: #FFB6C1;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Timberwolves Home Game Logger</h1>
+<div class="instructions">
+    Click a game date to log the entry into your Google Sheet. 🖱️<br>
+    Hold <b>Shift</b> and **Click** to add extra time in minutes.
+</div>
+
+<button id="manualEntryButton">Manually Log Unscheduled Game</button>
+
+<div class="spacer"></div>
+
+<div class="month-container">
+    <h2>October 2025</h2>
+    <div class="calendar-grid">
+        <div class="day" data-date="2025-10-07" data-team="Pacers">
+            <img src="https://cdn.nba.com/logos/nba/1610612754/global/L/logo.svg" class="team-logo" alt="Pacers Logo">
+            <div class="team-label">vs. Pacers</div>
+            <div class="date-label">Oct 7</div>
+        </div>
+        <div class="day" data-date="2025-10-13" data-team="Loong-Lions">
+            <img src="https://cdn.nba.com/logos/nba/1610612738/global/L/logo.svg" class="team-logo" alt="Loong-Lions Logo"> 
+            <div class="team-label">vs. Loong-Lions</div>
+            <div class="date-label">Oct 13</div>
+        </div>
+        <div class="day" data-date="2025-10-26" data-team="Pacers">
+            <img src="https://cdn.nba.com/logos/nba/1610612754/global/L/logo.svg" class="team-logo" alt="Pacers Logo">
+            <div class="team-label">vs. Pacers</div>
+            <div class="date-label">Oct 26</div>
+        </div>
+        <div class="day" data-date="2025-10-27" data-team="Nuggets">
+            <img src="https://cdn.nba.com/logos/nba/1610612743/global/L/logo.svg" class="team-logo" alt="Nuggets Logo">
+            <div class="team-label">vs. Nuggets</div>
+            <div class="date-label">Oct 27</div>
+        </div>
+        <div class="day" data-date="2025-10-29" data-team="Lakers">
+            <img src="https://cdn.nba.com/logos/nba/1610612747/global/L/logo.svg" class="team-logo" alt="Lakers Logo">
+            <div class="team-label">vs. Lakers</div>
+            <div class="date-label">Oct 29</div>
+        </div>
+    </div>
+</div>
+
+<div class="month-container">
+    <h2>November 2025</h2>
+    <div class="calendar-grid">
+        <div class="day" data-date="2025-11-07" data-team="Jazz">
+            <img src="https://cdn.nba.com/logos/nba/1610612762/global/L/logo.svg" class="team-logo" alt="Jazz Logo">
+            <div class="team-label">vs. Jazz</div>
+            <div class="date-label">Nov 7</div>
+        </div>
+        <div class="day" data-date="2025-11-14" data-team="Kings">
+            <img src="https://cdn.nba.com/logos/nba/1610612758/global/L/logo.svg" class="team-logo" alt="Kings Logo">
+            <div class="team-label">vs. Kings</div>
+            <div class="date-label">Nov 14</div>
+        </div>
+        <div class="day" data-date="2025-11-15" data-team="Nuggets">
+            <img src="https://cdn.nba.com/logos/nba/1610612743/global/L/logo.svg" class="team-logo" alt="Nuggets Logo">
+            <div class="team-label">vs. Nuggets</div>
+            <div class="date-label">Nov 15</div>
+        </div>
+        <div class="day" data-date="2025-11-17" data-team="Mavericks">
+            <img src="https://cdn.nba.com/logos/nba/1610612742/global/L/logo.svg" class="team-logo" alt="Mavericks Logo">
+            <div class="team-label">vs. Mavericks</div>
+            <div class="date-label">Nov 17</div>
+        </div>
+        <div class="day" data-date="2025-11-19" data-team="Wizards">
+            <img src="https://cdn.nba.com/logos/nba/1610612764/global/L/logo.svg" class="team-logo" alt="Wizards Logo">
+            <div class="team-label">vs. Wizards</div>
+            <div class="date-label">Nov 19</div>
+        </div>
+        <div class="day" data-date="2025-11-29" data-team="Celtics">
+            <img src="https://cdn.nba.com/logos/nba/1610612738/global/L/logo.svg" class="team-logo" alt="Celtics Logo">
+            <div class="team-label">vs. Celtics</div>
+            <div class="date-label">Nov 29</div>
+        </div>
+        <div class="day" data-date="2025-11-30" data-team="Spurs">
+            <img src="https://cdn.nba.com/logos/nba/1610612759/global/L/logo.svg" class="team-logo" alt="Spurs Logo">
+            <div class="team-label">vs. Spurs</div>
+            <div class="date-label">Nov 30</div>
+        </div>
+    </div>
+</div>
+
+<div class="month-container">
+    <h2>December 2025</h2>
+    <div class="calendar-grid">
+        <div class="day" data-date="2025-12-06" data-team="Clippers">
+            <img src="https://cdn.nba.com/logos/nba/1610612746/global/L/logo.svg" class="team-logo" alt="Clippers Logo">
+            <div class="team-label">vs. Clippers</div>
+            <div class="date-label">Dec 6</div>
+        </div>
+        <div class="day" data-date="2025-12-08" data-team="Suns">
+            <img src="https://cdn.nba.com/logos/nba/1610612756/global/L/logo.svg" class="team-logo" alt="Suns Logo">
+            <div class="team-label">vs. Suns</div>
+            <div class="date-label">Dec 8</div>
+        </div>
+        <div class="day" data-date="2025-12-17" data-team="Grizzlies">
+            <img src="https://cdn.nba.com/logos/nba/1610612763/global/L/logo.svg" class="team-logo" alt="Grizzlies Logo">
+            <div class="team-label">vs. Grizzlies</div>
+            <div class="date-label">Dec 17</div>
+        </div>
+        <div class="day" data-date="2025-12-19" data-team="Thunder">
+            <img src="https://cdn.nba.com/logos/nba/1610612760/global/L/logo.svg" class="team-logo" alt="Thunder Logo">
+            <div class="team-label">vs. Thunder</div>
+            <div class="date-label">Dec 19</div>
+        </div>
+        <div class="day" data-date="2025-12-21" data-team="Bucks">
+            <img src="https://cdn.nba.com/logos/nba/1610612749/global/L/logo.svg" class="team-logo" alt="Bucks Logo">
+            <div class="team-label">vs. Bucks</div>
+            <div class="date-label">Dec 21</div>
+        </div>
+        <div class="day" data-date="2025-12-23" data-team="Knicks">
+            <img src="https://cdn.nba.com/logos/nba/1610612752/global/L/logo.svg" class="team-logo" alt="Knicks Logo">
+            <div class="team-label">vs. Knicks</div>
+            <div class="date-label">Dec 23</div>
+        </div>
+        <div class="day" data-date="2025-12-27" data-team="Nets">
+            <img src="https://cdn.nba.com/logos/nba/1610612751/global/L/logo.svg" class="team-logo" alt="Nets Logo">
+            <div class="team-label">vs. Nets</div>
+            <div class="date-label">Dec 27</div>
+        </div>
+    </div>
+</div>
+
+<div class="month-container">
+    <h2>January 2026</h2>
+    <div class="calendar-grid">
+        <div class="day" data-date="2026-01-06" data-team="Heat">
+            <img src="https://cdn.nba.com/logos/nba/1610612748/global/L/logo.svg" class="team-logo" alt="Heat Logo">
+            <div class="team-label">vs. Heat</div>
+            <div class="date-label">Jan 6</div>
+        </div>
+        <div class="day" data-date="2026-01-08" data-team="Cavaliers">
+            <img src="https://cdn.nba.com/logos/nba/1610612739/global/L/logo.svg" class="team-logo" alt="Cavaliers Logo">
+            <div class="team-label">vs. Cavaliers</div>
+            <div class="date-label">Jan 8</div>
+        </div>
+        <div class="day" data-date="2026-01-11" data-team="Spurs">
+            <img src="https://cdn.nba.com/logos/nba/1610612759/global/L/logo.svg" class="team-logo" alt="Spurs Logo">
+            <div class="team-label">vs. Spurs</div>
+            <div class="date-label">Jan 11</div>
+        </div>
+        <div class="day" data-date="2026-01-22" data-team="Bulls">
+            <img src="https://cdn.nba.com/logos/nba/1610612741/global/L/logo.svg" class="team-logo" alt="Bulls Logo">
+            <div class="team-label">vs. Bulls</div>
+            <div class="date-label">Jan 22</div>
+        </div>
+        <div class="day" data-date="2026-01-24" data-team="Warriors">
+            <img src="https://cdn.nba.com/logos/nba/1610612744/global/L/logo.svg" class="team-logo" alt="Warriors Logo">
+            <div class="team-label">vs. Warriors</div>
+            <div class="date-label">Jan 24</div>
+        </div>
+        <div class="day" data-date="2026-01-26" data-team="Warriors">
+            <img src="https://cdn.nba.com/logos/nba/1610612744/global/L/logo.svg" class="team-logo" alt="Warriors Logo">
+            <div class="team-label">vs. Warriors</div>
+            <div class="date-label">Jan 26</div>
+        </div>
+        <div class="day" data-date="2026-01-29" data-team="Thunder">
+            <img src="https://cdn.nba.com/logos/nba/1610612760/global/L/logo.svg" class="team-logo" alt="Thunder Logo">
+            <div class="team-label">vs. Thunder</div>
+            <div class="date-label">Jan 29</div>
+        </div>
+    </div>
+</div>
+
+<div class="month-container">
+    <h2>February 2026</h2>
+    <div class="calendar-grid">
+        <div class="day" data-date="2026-02-06" data-team="Pelicans">
+            <img src="https://cdn.nba.com/logos/nba/1610612740/global/L/logo.svg" class="team-logo" alt="Pelicans Logo">
+            <div class="team-label">vs. Pelicans</div>
+            <div class="date-label">Feb 6</div>
+        </div>
+        <div class="day" data-date="2026-02-08" data-team="Clippers">
+            <img src="https://cdn.nba.com/logos/nba/1610612746/global/L/logo.svg" class="team-logo" alt="Clippers Logo">
+            <div class="team-label">vs. Clippers</div>
+            <div class="date-label">Feb 8</div>
+        </div>
+        <div class="day" data-date="2026-02-09" data-team="Hawks">
+            <img src="https://cdn.nba.com/logos/nba/1610612737/global/L/logo.svg" class="team-logo" alt="Hawks Logo">
+            <div class="team-label">vs. Hawks</div>
+            <div class="date-label">Feb 9</div>
+        </div>
+        <div class="day" data-date="2026-02-11" data-team="Trail Blazers">
+            <img src="https://cdn.nba.com/logos/nba/1610612757/global/L/logo.svg" class="team-logo" alt="Trail Blazers Logo">
+            <div class="team-label">vs. Trail Blazers</div>
+            <div class="date-label">Feb 11</div>
+        </div>
+        <div class="day" data-date="2026-02-20" data-team="Mavericks">
+            <img src="https://cdn.nba.com/logos/nba/1610612742/global/L/logo.svg" class="team-logo" alt="Mavericks Logo">
+            <div class="team-label">vs. Mavericks</div>
+            <div class="date-label">Feb 20</div>
+        </div>
+        <div class="day" data-date="2026-02-22" data-team="76ers">
+            <img src="https://cdn.nba.com/logos/nba/1610612755/global/L/logo.svg" class="team-logo" alt="76ers Logo">
+            <div class="team-label">vs. 76ers</div>
+            <div class="date-label">Feb 22</div>
+        </div>
+    </div>
+</div>
+
+<div class="month-container">
+    <h2>March 2026</h2>
+    <div class="calendar-grid">
+        <div class="day" data-date="2026-03-03" data-team="Grizzlies">
+            <img src="https://cdn.nba.com/logos/nba/1610612763/global/L/logo.svg" class="team-logo" alt="Grizzlies Logo">
+            <div class="team-label">vs. Grizzlies</div>
+            <div class="date-label">Mar 3</div>
+        </div>
+        <div class="day" data-date="2026-03-05" data-team="Raptors">
+            <img src="https://cdn.nba.com/logos/nba/1610612761/global/L/logo.svg" class="team-logo" alt="Raptors Logo">
+            <div class="team-label">vs. Raptors</div>
+            <div class="date-label">Mar 5</div>
+        </div>
+        <div class="day" data-date="2026-03-07" data-team="Magic">
+            <img src="https://cdn.nba.com/logos/nba/1610612753/global/L/logo.svg" class="team-logo" alt="Magic Logo">
+            <div class="team-label">vs. Magic</div>
+            <div class="date-label">Mar 7</div>
+        </div>
+        <div class="day" data-date="2026-03-17" data-team="Suns">
+            <img src="https://cdn.nba.com/logos/nba/1610612756/global/L/logo.svg" class="team-logo" alt="Suns Logo">
+            <div class="team-label">vs. Suns</div>
+            <div class="date-label">Mar 17</div>
+        </div>
+        <div class="day" data-date="2026-03-18" data-team="Jazz">
+            <img src="https://cdn.nba.com/logos/nba/1610612762/global/L/logo.svg" class="team-logo" alt="Jazz Logo">
+            <div class="team-label">vs. Jazz</div>
+            <div class="date-label">Mar 18</div>
+        </div>
+        <div class="day" data-date="2026-03-20" data-team="Trail Blazers">
+            <img src="https://cdn.nba.com/logos/nba/1610612757/global/L/logo.svg" class="team-logo" alt="Trail Blazers Logo">
+            <div class="team-label">vs. Trail Blazers</div>
+            <div class="date-label">Mar 20</div>
+        </div>
+        <div class="day" data-date="2026-03-25" data-team="Rockets">
+            <img src="https://cdn.nba.com/logos/nba/1610612745/global/L/logo.svg" class="team-logo" alt="Rockets Logo">
+            <div class="team-label">vs. Rockets</div>
+            <div class="date-label">Mar 25</div>
+        </div>
+        <div class="day" data-date="2026-03-28" data-team="Pistons">
+            <img src="https://cdn.nba.com/logos/nba/1610612766/global/L/logo.svg" class="team-logo" alt="Pistons Logo">
+            <div class="team-label">vs. Pistons</div>
+            <div class="date-label">Mar 28</div>
+        </div>
+    </div>
+</div>
+
+<div class="month-container">
+    <h2>April 2026</h2>
+    <div class="calendar-grid">
+        <div class="day" data-date="2026-04-05" data-team="Hornets">
+            <img src="https://cdn.nba.com/logos/nba/1610612766/global/L/logo.svg" class="team-logo" alt="Hornets Logo"> 
+            <div class="team-label">vs. Hornets</div>
+            <div class="date-label">Apr 5</div>
+        </div>
+        <div class="day" data-date="2026-04-12" data-team="Pelicans">
+            <img src="https://cdn.nba.com/logos/nba/1610612740/global/L/logo.svg" class="team-logo" alt="Pelicans Logo">
+            <div class="team-label">vs. Pelicans</div>
+            <div class="date-label">Apr 12</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 🛑 IMPORTANT: PASTE YOUR DEPLOYED WEB APP URL HERE (MUST END IN /exec)
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbz_gj0cNHZTrFmYjlJ4tUzQpO2v4478zBw7CODiFfM7KKZDnaPCuI5d0NTahKcb1aCV/exec'; 
+
+    const TEAM_NAME_MAP = {
+        "Pacers": "Indiana Pacers", "Loong-Lions": "Guangzhou Loong Lions", 
+        "Nuggets": "Denver Nuggets", "Lakers": "Los Angeles Lakers",
+        "Jazz": "Utah Jazz", "Kings": "Sacramento Kings",
+        "Mavericks": "Dallas Mavericks", "Wizards": "Washington Wizards",
+        "Celtics": "Boston Celtics", "Spurs": "San Antonio Spurs",
+        "Clippers": "LA Clippers", "Suns": "Phoenix Suns",
+        "Grizzlies": "Memphis Grizzlies", "Thunder": "Oklahoma City Thunder",
+        "Bucks": "Milwaukee Bucks", "Knicks": "New York Knicks",
+        "Nets": "Brooklyn Nets", "Heat": "Miami Heat",
+        "Cavaliers": "Cleveland Cavaliers", "Bulls": "Chicago Bulls",
+        "Warriors": "Golden State Warriors", "Pelicans": "New Orleans Pelicans",
+        "Hawks": "Atlanta Hawks", "Trail Blazers": "Portland Trail Blazers",
+        "76ers": "Philadelphia 76ers", "Raptors": "Toronto Raptors",
+        "Magic": "Orlando Magic", "Rockets": "Houston Rockets",
+        "Pistons": "Detroit Pistons", "Hornets": "Charlotte Hornets"
+    };
+
+    function formatToMMDDYYYY(dateString) {
+        const parts = dateString.split('-');
+        if (parts.length === 3) {
+            return `${parts[1]}/${parts[2]}/${parts[0]}`;
+        }
+        return dateString;
+    }
+
+    function setTileAsLogged(element, visitingTeam, dateLabelText, imgSrc) {
+        element.style.backgroundColor = '#90EE90'; 
+        element.style.opacity = '1.0';
+        element.style.pointerEvents = 'none'; 
+
+        element.innerHTML = `
+            <img src="${imgSrc}" class="team-logo" alt="${visitingTeam} Logo">
+            <div class="team-label" style="font-weight: bold;">✅ LOGGED!</div>
+            <div class="date-label">${dateLabelText}</div>
+        `;
+    }
+
+    function checkLoggedStatus() {
+        const gameTiles = document.querySelectorAll('.day[data-date]');
+        
+        gameTiles.forEach(element => {
+            const gameDateYYYYMMDD = element.getAttribute('data-date');
+            
+            if (localStorage.getItem(gameDateYYYYMMDD) === 'logged') {
+                const shortTeamName = element.getAttribute('data-team');
+                const visitingTeam = TEAM_NAME_MAP[shortTeamName] || shortTeamName;
+
+                const logoElement = element.querySelector('img');
+                const imgSrc = logoElement ? logoElement.src : '';
+                const dateLabelText = element.querySelector('.date-label') ? element.querySelector('.date-label').textContent : '';
+
+                setTileAsLogged(element, visitingTeam, dateLabelText, imgSrc);
+            }
+        });
+    }
+    
+    // ==============================================================
+    // MANUAL LOGGING FUNCTION
+    // ==============================================================
+    async function manualLogGame() {
+        const gameDateMMDDYYYY = prompt("Enter the game date in MM/DD/YYYY format (e.g., 04/25/2026):");
+        if (!gameDateMMDDYYYY) return; 
+
+        const visitingTeamFull = prompt("Enter the full opponent team name (e.g., Los Angeles Lakers):");
+        if (!visitingTeamFull) return; 
+
+        // FIX APPLIED HERE: Ensure parseInt is used for extraTime
+        const extraTimeInput = prompt("Enter extra time in minutes (e.g., 30, 60). Leave blank/enter 0 for no change:");
+        let extraTime = parseInt(extraTimeInput) || 0;
+        
+        if (!/^\d{2}\/\d{2}\/\d{4}$/.test(gameDateMMDDYYYY)) {
+            alert("❌ ERROR: Invalid date format. Please use MM/DD/YYYY.");
+            return;
+        }
+        
+        const extraTimeMsg = extraTime > 0 ? ` + ${extraTime} min extra time` : '';
+        if (!confirm(`Confirm manual log: ${visitingTeamFull} on ${gameDateMMDDYYYY}${extraTimeMsg}?`)) {
+            return;
+        }
+        
+        const button = document.getElementById('manualEntryButton');
+        const originalText = 'Manually Log Unscheduled Game'; 
+
+        button.disabled = true;
+        button.style.backgroundColor = '#FFFF99'; 
+        button.textContent = 'Logging...'; 
+
+        // NOTE: extra_time is correctly encoded here as a number (or "0")
+        const fullUrl = `${GAS_URL}?date=${encodeURIComponent(gameDateMMDDYYYY)}&visiting_team=${encodeURIComponent(visitingTeamFull)}&extra_time=${extraTime}`;
+        
+        try {
+            const response = await fetch(fullUrl);
+            
+            if (response.ok) {
+                button.style.backgroundColor = '#90EE90'; 
+                button.textContent = '✅ LOGGED!';
+                
+                setTimeout(() => {
+                    button.disabled = false;
+                    button.style.backgroundColor = '#FFC0CB'; 
+                    button.textContent = originalText;
+                }, 1500); 
+                
+            } else {
+                throw new Error(`Server returned status: ${response.status}.`);
+            }
+        } catch (error) {
+            console.error('Manual Logging Error:', error);
+            alert(`❌ LOGGING ERROR: Failed to log manual game. (Error: ${error.message})`);
+            
+            button.disabled = false;
+            button.style.backgroundColor = '#FFC0CB'; 
+            button.textContent = originalText;
+        }
+    }
+    
+    // ==============================================================
+    // TILE LOGGING FUNCTION (CALLED BY LISTENER)
+    // ==============================================================
+    async function logGame(element, event) {
+        if (event) event.preventDefault(); 
+        
+        const gameDateYYYYMMDD = element.getAttribute('data-date');
+        const shortTeamName = element.getAttribute('data-team');
+        const formattedDate = formatToMMDDYYYY(gameDateYYYYMMDD);
+        const visitingTeam = TEAM_NAME_MAP[shortTeamName] || shortTeamName;
+        
+        let extraTime = 0;
+        
+        // 1. CHECK FOR SHIFT KEY PRESS (Extra Time Override)
+        if (event && event.shiftKey) {
+            // SIMPLIFIED PROMPT TEXT
+            const extraTimeInput = prompt("Enter extra time in minutes (e.g., 30, 60). Leave blank/enter 0 for no change:");
+            
+            // FIX APPLIED HERE: Ensure parseInt is used for extraTime
+            extraTime = parseInt(extraTimeInput) || 0;
+        }
+        
+        // 2. CONFIRMATION
+        const extraTimeMsg = extraTime > 0 ? ` + ${extraTime} min extra time` : '';
+        const confirmMessage = `Confirm logging the game on ${formattedDate} against the ${visitingTeam}${extraTimeMsg} to the Google Sheet?`;
+        
+        if (!confirm(confirmMessage)) {
+            return; 
+        }
+
+        const logoElement = element.querySelector('img');
+        const imgSrc = logoElement ? logoElement.src : '';
+        const dateLabelText = element.querySelector('.date-label') ? element.querySelector('.date-label').textContent : '';
+
+        // 3. SET LOADING STATE
+        // NOTE: extra_time is correctly encoded here as a number (or "0")
+        const fullUrl = `${GAS_URL}?date=${encodeURIComponent(formattedDate)}&visiting_team=${encodeURIComponent(visitingTeam)}&extra_time=${extraTime}`; 
+        
+        element.style.cursor = 'wait'; 
+        element.style.pointerEvents = 'none';
+        element.style.opacity = '0.7'; 
+        element.style.backgroundColor = '#FFFF99'; 
+        element.innerHTML = '<div style="font-size: 2.5em;">🏀</div><div class="team-label" style="font-weight: bold;">LOGGING...</div>'; 
+
+        try {
+            // 4. FETCH DATA
+            const response = await fetch(fullUrl);
+            
+            if (response.ok) {
+                localStorage.setItem(gameDateYYYYMMDD, 'logged');
+                setTileAsLogged(element, visitingTeam, dateLabelText, imgSrc);
+            } else {
+                throw new Error(`Server returned status: ${response.status}. Data may or may not have been logged.`);
+            }
+        } catch (error) {
+            console.error('Logging Error:', error);
+            alert(`❌ LOGGING ERROR: Failed to log game. Check console for details. (Error: ${error.message})`);
+            
+            // Restore original state
+            element.style.cursor = 'pointer'; 
+            element.style.pointerEvents = 'auto';
+            element.style.opacity = '1.0';
+            element.style.backgroundColor = '#e6e6fa'; 
+            
+            element.innerHTML = `
+                <img src="${imgSrc}" class="team-logo" alt="${visitingTeam} Logo">
+                <div class="team-label">vs. ${shortTeamName}</div>
+                <div class="date-label">${dateLabelText}</div>
+            `;
+        }
+    }
+
+    // ==============================================================
+    // INITIALIZATION FUNCTION
+    // ==============================================================
+    function initialize() {
+        checkLoggedStatus();
+        
+        // 1. Attach listener for Manual Button
+        const manualButton = document.getElementById('manualEntryButton');
+        if (manualButton) {
+            manualButton.addEventListener('click', manualLogGame);
+        }
+        
+        // 2. Attach listener for ALL Scheduled Game Tiles
+        const gameTiles = document.querySelectorAll('.day[data-date]');
+        gameTiles.forEach(tile => {
+            // Set default cursor for unlogged tiles
+            if (tile.style.pointerEvents !== 'none') {
+                tile.style.cursor = 'pointer';
+            }
+            
+            // Attach the logGame function, which receives the click event
+            tile.addEventListener('click', function(event) {
+                logGame(this, event);
+            });
+        });
+    }
+
+    window.onload = initialize;
+</script>
+
+</body>
+</html>
